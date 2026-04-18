@@ -3,13 +3,17 @@ stages:
   - prod
 
 dev:
-  image: alpine
-  stage: developer
+  image: alpine:latest
+  stage: dev
+  only:
+    - develop
   script:
-    - echo "Hola Mundo"
+    - echo "Hola Mundo desde DEV"
 
 prod:
-  image: alpine
-  stage: testing
+  image: alpine:latest
+  stage: prod
+  only:
+    - main
   script:
-    - echo "Hola mundo prod"
+    - echo "Hola Mundo desde PROD"
