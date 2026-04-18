@@ -3,12 +3,31 @@ stages:
   - prod
 
 dev:
-  image: alpine
+  image: docker:latest
   stage: dev
+  only:
+    - develop
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - echo "Hola Mundo DEV"
+    - echo "🧪 Desplegando en entorno DEV"
+    - echo "Hola Mundo desde DEV"
+    - docker run alpine:latest echo "✅ Contenedor Docker ejecutado en DEV"
+
 prod:
-  image: alpine
+  image: docker:latest
   stage: prod
+  only:
+    - main
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - echo "Hola mundo PROD"
+    - echo "🚀 Desplegando en entorno PROD"
+    - echo "Hola Mundo desde PROD"
+    - docker run alpine:latest echo "✅ Contenedor Docker ejecutado en PROD"
