@@ -3,7 +3,7 @@ stages:
   - prod
 
 dev:
-  image: alpine:latest
+  image: docker:latest 
   stage: dev
   only:
     - develop
@@ -13,7 +13,7 @@ dev:
     - docker run alpine:latest echo "Contenedor Docker ejecutado en DEV"
 
 prod:
-  image: alpine:latest
+  image: docker:latest          
   stage: prod
   only:
     - main
