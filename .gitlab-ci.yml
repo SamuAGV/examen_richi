@@ -2,7 +2,7 @@ stages:
   - dev
   - prod
 
-dev:
+developer:
   image: alpine:latest
   stage: dev
   only:
@@ -10,7 +10,7 @@ dev:
   script:
     - echo "Hola Mundo desde DEV"
 
-prod:
+production:
   image: alpine:latest
   stage: prod
   only:
