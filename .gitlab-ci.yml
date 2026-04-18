@@ -12,4 +12,4 @@ prod:
   image: alpine
   stage: testing
   script:
-    - echo "Hola mundo tests"
+    - echo "Hola mundo prod"
