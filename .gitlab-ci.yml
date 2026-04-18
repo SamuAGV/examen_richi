@@ -2,18 +2,22 @@ stages:
   - dev
   - prod
 
-developer:
+dev:
   image: alpine:latest
   stage: dev
   only:
     - develop
   script:
+    - echo "Desplegando en entorno DEV"
     - echo "Hola Mundo desde DEV"
+    - docker run alpine:latest echo "Contenedor Docker ejecutado en DEV"
 
-production:
+prod:
   image: alpine:latest
   stage: prod
   only:
     - main
   script:
+    - echo "Desplegando en entorno PROD"
     - echo "Hola Mundo desde PROD"
+    - docker run alpine:latest echo "Contenedor Docker ejecutado en PROD"
