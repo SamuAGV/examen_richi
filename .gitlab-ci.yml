@@ -1,0 +1,15 @@
+stages:
+  - dev
+  - prod
+
+dev:
+  image: alpine
+  stage: developer
+  script:
+    - echo "Hola Mundo"
+
+prod:
+  image: alpine
+  stage: testing
+  script:
+    - echo "Hola mundo tests"
